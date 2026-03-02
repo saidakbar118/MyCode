@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>My-code | IT kompaniya</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Django Static -->
+    {% load static %}
+
+    <style>
+        /* ============================================
+           RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 
+         * FIX #1 (KRITİK): user-select faqat vizual elementlarga,
+         * forma elementlarida user-select: text bo'lishi SHART.
+         * Aks holda mobilda klaviatura chiqmaydi!
+         */
+        body,
+        .hero-badge, .section-subtitle, .section-title, .section-description,
+        .service-card, .partner-card, .portfolio-item,
+        .footer, .navbar, .hero-stats {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* FIX #2: Forma elementlarida user-select TEXT bo'lishi SHART */
+        input, textarea, select,
+        input[type="text"], input[type="email"], input[type="tel"],
+        input[type="password"], input[type="search"],
+        .form-group input, .form-group textarea, .form-group select,
+        .newsletter-form input {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+            -webkit-user-drag: none;
+            pointer-events: auto !important;
+            touch-action: manipulation;
+        }
+
+        /* FIX #3: iOS uchun input/select standart ko'rinishini olib tashlash */
+        input, textarea, select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* Rasm va linklar drag qilinmasin lekin bosilsin */
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+            display: block;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Mobilda horizontal scroll bo'lmasin */
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ============================================
+           CSS VARIABLES
+        ============================================ */
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.06);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --navbar-height: 80px;
+        }
+
+        /* ============================================
+           UMUMIY ELEMENTLAR
+        ============================================ */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            color: var(--gray);
+            font-size: clamp(15px, 2vw, 18px);
+        }
+
+        /* ============================================
+           MESSAGE STYLES
+        ============================================ */
+        .messages-container {
+            position: fixed;
+            top: calc(var(--navbar-height) + 20px);
+            right: 20px;
+            z-index: 9999;
+            max-width: 350px;
+            width: calc(100% - 40px);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success { background: linear-gradient(135deg, #10b981, #059669); }
+        .alert-error   { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        @keyframes slideIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        /* ============================================
+           NAVBAR
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 15px;
+            cursor: pointer;
+            white-space: nowrap;
+            /* Katta touch target */
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--primary); }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-outline {
+            padding: 9px 22px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-outline:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            background: var(--gradient);
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle:hover { transform: scale(1.05); }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: clamp(200px, 40vw, 500px);
+            height: clamp(200px, 40vw, 500px);
+            background: var(--gradient);
+            opacity: 0.06;
+            border-radius: 50%;
+            top: -25%;
+            right: -10%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: clamp(150px, 30vw, 400px);
+            height: clamp(150px, 30vw, 400px);
+            background: var(--gradient);
+            opacity: 0.06;
+            border-radius: 50%;
+            bottom: -20%;
+            left: -10%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(15px, 2vw, 18px);
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            min-height: 50px;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            min-height: 50px;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 56px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+            line-height: 1.1;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* ============================================
+           SERVICES
+        ============================================ */
+        .services { background: white; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 36px 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            transform: translateX(-100%);
+            transition: transform 0.35s;
+        }
+
+        .service-card:hover::before { transform: translateX(0); }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.1);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            color: white;
+            font-size: 26px;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .service-tags span {
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 4px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           PORTFOLIO
+        ============================================ */
+        .portfolio { background: #f1f5f9; }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            font-weight: 500;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .portfolio-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(37, 99, 235, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-overlay a {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+            transition: all 0.35s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .portfolio-overlay a:hover {
+            transform: rotate(360deg);
+            background: var(--gradient);
+            color: white;
+        }
+
+        .portfolio-info { padding: 22px; }
+
+        .portfolio-category {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .portfolio-tech {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .portfolio-tech span {
+            background: #f1f5f9;
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           PARTNERS
+        ============================================ */
+        .partners { background: white; }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .partner-card {
+            background: #f8fafc;
+            padding: 36px 28px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+            cursor: default;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+            border-color: var(--primary);
+        }
+
+        .partner-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            color: white;
+            font-size: 28px;
+        }
+
+        .partner-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .partner-card p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .partner-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .partner-link i { transition: transform 0.3s; }
+        .partner-link:hover i { transform: translateX(5px); }
+
+        /* ============================================
+           CONTACT
+        ============================================ */
+        .contact { background: #f1f5f9; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 22px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .contact-info-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+
+        .contact-info-icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            background: var(--gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .contact-info-content h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .contact-info-content p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* FIX #4: Form styles — mobilda ishlashi uchun to'liq qayta yozildi */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        /* FIX #5: iOS va Android uchun input stilini to'g'irlash */
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: var(--dark);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: white;
+            /* Mobile uchun muhim: */
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-user-select: text !important;
+            user-select: text !important;
+            touch-action: manipulation;
+            min-height: 50px;
+            display: block;
+            outline: none;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            touch-action: manipulation;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 44px;
+            margin-bottom: 44px;
+        }
+
+        /* FIX #6: Footer logo — img tegi qo'shildi, fallback text to'g'irlandi */
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+            max-width: 180px;
+            object-fit: contain;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 10px;
+        }
+
+        .footer-logo-text {
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+            display: none;
+        }
+
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .footer-social a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            margin-bottom: 22px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 11px; }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+            padding: 2px 0;
+        }
+
+        .footer-links a:hover { color: var(--primary-light); }
+
+        .footer-newsletter h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .footer-newsletter p {
+            color: #94a3b8;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* FIX #7: Newsletter input — mobilda ham bosish imkoni */
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            -webkit-user-select: text !important;
+            user-select: text !important;
+            touch-action: manipulation;
+            min-height: 46px;
+            outline: none;
+        }
+
+        .newsletter-form input::placeholder { color: #64748b; }
+        .newsletter-form input:focus { border-color: var(--primary-light); }
+
+        .newsletter-form button {
+            padding: 12px 18px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .newsletter-form button:hover { transform: translateY(-2px); }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 28px;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ============================================
+           LOADER
+        ============================================ */
+        .form-loader {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255,255,255,.35);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.9s ease-in-out infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ============================================
+           RESPONSIVE — 1200px (katta ekranlar)
+        ============================================ */
+        @media (max-width: 1200px) {
+            .container { padding: 0 24px; }
+
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .partners-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid   { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+        }
+
+        /* ============================================
+           RESPONSIVE — 1024px (tablet landscape)
+        ============================================ */
+        @media (max-width: 1024px) {
+            .nav-links { gap: 24px; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ============================================
+           RESPONSIVE — 900px
+        ============================================ */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        /* ============================================
+           RESPONSIVE — 768px (tablet portrait / kichik)
+        ============================================ */
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: 68px;
+            }
+
+            .navbar { height: var(--navbar-height); }
+
+            .logo img {
+                height: 50px;
+                max-width: 150px;
+            }
+
+            /* FIX #8: Mobile nav — fixed positioning, to'g'ri top */
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: var(--navbar-height);
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px 24px 28px;
+                flex-direction: column;
+                gap: 0;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+                z-index: 999;
+                border-top: 1px solid #f1f5f9;
+            }
+
+            .nav-links.active { display: flex; }
+
+            .nav-links a {
+                font-size: 16px;
+                padding: 14px 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .nav-links a:last-child { border-bottom: none; }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-buttons { gap: 10px; }
+
+            .btn-outline {
+                padding: 8px 18px;
+                font-size: 13px;
+                min-height: 40px;
+            }
+
+            .menu-toggle { display: flex; }
+
+            /* Hero */
+            .hero {
+                padding: 110px 0 60px;
+                min-height: auto;
+                align-items: flex-start;
+            }
+
+            .hero p { max-width: 100%; }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                padding: 15px 24px;
+                font-size: 15px;
+            }
+
+            .hero-stats {
+                gap: 28px;
+                margin-top: 40px;
+                flex-wrap: wrap;
+            }
+
+            /* Sections */
+            section { padding: 64px 0; }
+            .section-header { margin-bottom: 40px; }
+
+            /* Services */
+            .services-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .service-card { padding: 28px 22px; }
+            .service-icon { width: 56px; height: 56px; font-size: 22px; border-radius: 14px; margin-bottom: 16px; }
+            .service-card h3 { font-size: 16px; }
+
+            /* Portfolio */
+            .portfolio-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+            /* FIX #9: Portfolio filter — scroll bo'lsin, yopishmasin */
+            .portfolio-filter {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 12px;
+                justify-content: flex-start;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 10px;
+            }
+            .portfolio-filter::-webkit-scrollbar { display: none; }
+            .filter-btn { flex-shrink: 0; }
+
+            .portfolio-image { height: 180px; }
+
+            /* Partners */
+            .partners-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .partner-card { padding: 28px 20px; }
+
+            /* Contact */
+            .contact-form { padding: 28px 22px; }
+            .contact-info-item { padding: 18px; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .footer { padding: 50px 0 24px; }
+
+            .newsletter-form input { font-size: 13px; }
+        }
+
+        /* ============================================
+           RESPONSIVE — 540px
+        ============================================ */
+        @media (max-width: 540px) {
+            .services-grid   { grid-template-columns: 1fr; }
+            .portfolio-grid  { grid-template-columns: 1fr; }
+            .partners-grid   { grid-template-columns: 1fr; }
+
+            .portfolio-image { height: 220px; }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .stat-item {
+                min-width: 80px;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE — 480px (kichik telefonlar)
+        ============================================ */
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+
+            .logo img {
+                height: 44px;
+                max-width: 130px;
+            }
+
+            .btn-outline { display: none; }
+
+            .hero-badge { font-size: 12px; padding: 7px 16px; }
+
+            .contact-info-icon {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 18px;
+            }
+
+            .contact-form { padding: 24px 16px; }
+            .form-group input,
+            .form-group textarea,
+            .form-group select { font-size: 16px; /* iOS zoom oldini olish */ }
+
+            .footer-social a { width: 38px; height: 38px; font-size: 15px; }
+        }
+
+        /* ============================================
+           RESPONSIVE — 360px (eng kichik telefonlar)
+        ============================================ */
+        @media (max-width: 360px) {
+            :root { --navbar-height: 62px; }
+
+            .logo img { height: 40px; }
+
+            .hero-buttons { gap: 10px; }
+
+            .service-card { padding: 22px 16px; }
+            .partner-card { padding: 24px 16px; }
+
+            .contact-form { padding: 20px 14px; }
+        }
+
+        /* ============================================
+           MACBOOK / KATTA EKRANLAR (1440px+)
+        ============================================ */
+        @media (min-width: 1400px) {
+            .container { max-width: 1360px; }
+            .hero h1 { font-size: 62px; }
+        }
+
+        @media (min-width: 1600px) {
+            .container { max-width: 1480px; }
+        }
+
+        /* ============================================
+           HIGH DPI / RETINA EKRANLAR
+        ============================================ */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .logo img, .footer-logo img {
+                image-rendering: -webkit-optimize-contrast;
+            }
+        }
+
+        /* ============================================
+           PRINT — chop etishda navbar/hero yashirin
+        ============================================ */
+        @media print {
+            .navbar, .hero { display: none; }
+            section { padding: 30px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+
+            <a href="{% url 'home' %}" class="logo">
+                <img
+                    src="{% static 'media/logo.png' %}"
+                    alt="MY-CODE Logo"
+                    onerror="this.style.display='none'; document.getElementById('logoText').style.display='inline-block';"
+                >
+                <span class="logo-text" id="logoText">MY-CODE</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home"     class="active">Bosh sahifa</a>
+                <a href="#services">Xizmatlar</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#partners">Hamkorlar</a>
+                <a href="#contact">Aloqa</a>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="#contact" class="btn-outline">Murojaat</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <span class="hero-badge">Butun O'zbekiston bo'ylab</span>
+                <h1>Biznesingiz uchun <span>professional</span> dasturiy yechimlar</h1>
+                <p>Biz kodingizni millionlab foydalanuvchilar yuragiga yetkazamiz. Andijondan butun O'zbekistonga — My-code bilan kelajak sizniki!</p>
+
+                <div class="hero-buttons">
+                    <a href="#contact"   class="btn-primary">Loyihani muhokama qilish</a>
+                    <a href="#portfolio" class="btn-secondary">Portfolioni ko'rish</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Loyihalar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>30+</h3>
+                        <p>Hamkorlar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5 yil</h3>
+                        <p>Tajriba</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">XIZMATLAR</span>
+                <h2 class="section-title">Dasturlashning <span>barcha yo'nalishlari</span></h2>
+                <p class="section-description">Full-stack development dan mobil ilovalargacha, barcha zamonaviy texnologiyalar</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                    <h3>Veb dasturlash</h3>
+                    <p>Korporativ saytlar, internet magazinlar, CRM tizimlar</p>
+                    <div class="service-tags">
+                        <span>React</span><span>Next.js</span><span>Node.js</span><span>PHP</span>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
+                    <h3>Mobil ilovalar</h3>
+                    <p>iOS va Android uchun native va cross-platform ilovalar</p>
+                    <div class="service-tags">
+                        <span>Flutter</span><span>Swift</span><span>Kotlin</span><span>React Native</span>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+                    <h3>Backend tizimlar</h3>
+                    <p>API yaratish, ma'lumotlar bazasi, cloud yechimlar</p>
+                    <div class="service-tags">
+                        <span>Python</span><span>Node.js</span><span>PostgreSQL</span><span>MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                    <h3>Maxsus dasturlar</h3>
+                    <p>Telegram botlar, avtomatlashtirish, AI integratsiya</p>
+                    <div class="service-tags">
+                        <span>Bot</span><span>AI/ML</span><span>API</span><span>Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">PORTFOLIO</span>
+                <h2 class="section-title">So'nggi <span>loyihalarimiz</span></h2>
+                <p class="section-description">Bizning eng sara ishlarimiz bilan tanishing</p>
+            </div>
+
+            <div class="portfolio-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="web">Veb</button>
+                <button class="filter-btn" data-filter="mobile">Mobil</button>
+                <button class="filter-btn" data-filter="crm">CRM</button>
+                <button class="filter-btn" data-filter="bot">Bot</button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolioGrid">
+                {% for portfolio in portfolios %}
+                <div class="portfolio-item" data-category="{{ portfolio.category }}"
+                     data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:'100' }}">
+                    <div class="portfolio-image" style="background-image: url('{{ portfolio.main_image.url }}')">
+                        <div class="portfolio-overlay">
+                            {% if portfolio.live_url %}
+                            <a href="{{ portfolio.live_url }}" target="_blank" rel="noopener noreferrer"
+                               title="Ko'rish"><i class="fas fa-link" aria-hidden="true"></i></a>
+                            <a href="{{ portfolio.live_url }}" target="_blank" rel="noopener noreferrer"
+                               title="Sahifaga o'tish"><i class="fas fa-eye" aria-hidden="true"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-category">{{ portfolio.category_display }}</span>
+                        <h3>{{ portfolio.title }}</h3>
+                        <p>{{ portfolio.description|truncatechars:70 }}</p>
+                        <div class="portfolio-tech">
+                            {% for tech in portfolio.technologies.all %}
+                            <span>{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--gray);">
+                    <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 16px; display: block; opacity:.4;"></i>
+                    <p>Hozircha loyihalar mavjud emas</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS SECTION -->
+    <section class="partners" id="partners">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">HAMKORLAR</span>
+                <h2 class="section-title">Biz bilan <span>hamkorlik</span> qiling</h2>
+                <p class="section-description">Hamkorlik dasturlari va afzalliklari</p>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="partner-icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
+                    <h3>Reseller dasturi</h3>
+                    <p>20% chegirma bilan hamkorlik qiling</p>
+                    <a href="#" class="partner-link">Batafsil <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="partner-icon"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
+                    <h3>Marketing hamkorlik</h3>
+                    <p>Birgalikda loyihalar ishlang</p>
+                    <a href="#" class="partner-link">Batafsil <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="partner-icon"><i class="fas fa-code-branch" aria-hidden="true"></i></div>
+                    <h3>Texnik hamkorlik</h3>
+                    <p>API va integratsiyalar</p>
+                    <a href="#" class="partner-link">Batafsil <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="partner-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                    <h3>Affiliate dastur</h3>
+                    <p>Mijoz tavsiya qiling va daromad oling</p>
+                    <a href="#" class="partner-link">Batafsil <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">ALOQA</span>
+                <h2 class="section-title">Keling, <span>loyihangizni</span> muhokama qilaylik</h2>
+                <p class="section-description">24 soat ichida javob beramiz</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+                        <div class="contact-info-content">
+                            <h4>{{ office_info.office_name|default:"Ofisimiz" }}</h4>
+                            <p>{{ office_info.address|default:"Andijon shahri, Bobur ko'chasi 15" }}</p>
+                            <p style="font-size: 13px; color: var(--primary); margin-top: 4px;">
+                                {{ office_info.coverage_text|default:"Butun O'zbekiston bo'ylab xizmat" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                        <div class="contact-info-content">
+                            <h4>Telefon</h4>
+                            <p>{{ office_info.phone_primary|default:"+998 (99) 123-45-67" }}</p>
+                            {% if office_info and office_info.phone_secondary %}
+                                <p>{{ office_info.phone_secondary }}</p>
+                            {% elif not office_info %}
+                                <p>+998 (74) 223-45-67</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                        <div class="contact-info-content">
+                            <h4>Email</h4>
+                            <p>{{ office_info.email_primary|default:"info@my-code.uz" }}</p>
+                            {% if office_info and office_info.email_secondary %}
+                                <p>{{ office_info.email_secondary }}</p>
+                            {% elif not office_info %}
+                                <p>business@my-code.uz</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+                        <div class="contact-info-content">
+                            <h4>Ish vaqti</h4>
+                            <p>{{ office_info.work_hours_weekdays|default:"Dushanba – Juma: 9:00 – 18:00" }}</p>
+                            {% if office_info and office_info.work_hours_weekend %}
+                                <p>{{ office_info.work_hours_weekend }}</p>
+                            {% elif not office_info %}
+                                <p>Shanba: 10:00 – 15:00</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contactForm" method="post" action="{% url 'contact_form' %}" novalidate>
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <input type="text"  name="name"    placeholder="Ismingiz"       required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email"   placeholder="Email"           required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel"   name="phone"   placeholder="Telefon raqam"   required autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <select name="service" required>
+                                <option value="" disabled selected>Xizmat turini tanlang</option>
+                                <option value="web">Web Platforma</option>
+                                <option value="mobile">Mobil ilova</option>
+                                <option value="crm">CRM tizim</option>
+                                <option value="bot">Telegram bot</option>
+                                <option value="other">Boshqa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="4" placeholder="Xabar matni" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span>Yuborish</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <!-- FIX #10: Footer logosu to'g'ri qo'yildi -->
+                    <div class="footer-logo">
+                        <img
+                            src="{% static 'media/logo.png' %}"
+                            alt="MY-CODE Logo"
+                            onerror="this.style.display='none'; document.getElementById('footerLogoText').style.display='block';"
+                        >
+                        <span class="footer-logo-text" id="footerLogoText">MY-CODE</span>
+                    </div>
+                    <p>Butun O'zbekiston bo'ylab sifatli dasturiy yechimlar. Andijonda joylashgan IT kompaniya.</p>
+                    <div class="footer-social">
+                        <a href="https://t.me/mirodilbekyuldashev"     target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="https://www.instagram.com/mirodil.dev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/YMirodilbek"        target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Asosiy</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#services">Xizmatlar</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#partners">Hamkorlar</a></li>
+                        <li><a href="#contact">Aloqa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Hamkorlik</h4>
+                    <ul>
+                        <li><a href="#">Reseller dasturi</a></li>
+                        <li><a href="#">Affiliate dastur</a></li>
+                        <li><a href="#">Marketing hamkorlik</a></li>
+                        <li><a href="#">Texnik hamkorlik</a></li>
+                        <li><a href="#">Investorlar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4>Yangiliklarga obuna bo'ling</h4>
+                    <p>Eng so'nggi yangiliklar va aksiyalardan xabardor bo'ling</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email manzilingiz" autocomplete="email">
+                        <button type="button" aria-label="Obuna bo'lish">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MY-CODE. Barcha huquqlar himoyalangan. Andijon, O'zbekiston</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        /* ============================================
+           DEV MODE: DevTools bloki o'chirilgan
+           (production uchun qayta yoqing)
+        ============================================ */
+        // F12 / DevTools bloki — dev rejimida o'chirildi
+        // Production uchun quyidagi kod ishlatiladi:
+        // document.addEventListener('keydown', function(e) {
+        //     if (e.key==='F12' || (e.ctrlKey&&e.shiftKey&&'IJC'.includes(e.key.toUpperCase()))) {
+        //         e.preventDefault(); return false;
+        //     }
+        // });
+
+        /* Right click bloki — dev rejimida o'chirildi */
+        // document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+        // selectstart bloki — dev rejimida to'liq o'chirildi
+
+        // copy bloki — dev rejimida to'liq o'chirildi
+
+        /* ============================================
+           AOS
+        ============================================ */
+        AOS.init({
+            duration: 900,
+            once: true,
+            offset: 80,
+            easing: 'ease-out-cubic'
+        });
+
+        /* ============================================
+           MOBILE MENU
+        ============================================ */
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks   = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function () {
+            const isOpen = navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Menyudan tashqarida bosganda yopish
+        document.addEventListener('click', function (e) {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').className = 'fas fa-bars';
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Escape tugmasi bilan yopish
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').className = 'fas fa-bars';
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        /* ============================================
+           SMOOTH SCROLL
+        ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href   = this.getAttribute('href');
+                const target = href === '#' ? null : document.querySelector(href);
+                if (!target) return;
+
+                e.preventDefault();
+
+                const navbarHeight = document.getElementById('navbar').offsetHeight;
+                const targetTop    = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+
+                window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+                // Menyuni yop
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').className = 'fas fa-bars';
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        /* ============================================
+           ACTIVE NAV LINK (scroll)
+        ============================================ */
+        const sections     = document.querySelectorAll('section[id]');
+        const navbarHeight = document.getElementById('navbar').offsetHeight;
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - navbarHeight - 80) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        /* ============================================
+           NAVBAR SCROLL SHADOW
+        ============================================ */
+        window.addEventListener('scroll', function () {
+            document.getElementById('navbar').style.boxShadow =
+                window.scrollY > 60
+                    ? '0 2px 30px rgba(0,0,0,0.1)'
+                    : '0 2px 20px rgba(0,0,0,0.05)';
+        }, { passive: true });
+
+        /* ============================================
+           PORTFOLIO FILTER
+        ============================================ */
+        const filterBtns     = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const show = filter === 'all' || item.getAttribute('data-category') === filter;
+                    if (show) {
+                        item.style.display = 'block';
+                        requestAnimationFrame(() => {
+                            item.style.opacity   = '1';
+                            item.style.transform = 'scale(1)';
+                        });
+                    } else {
+                        item.style.opacity   = '0';
+                        item.style.transform = 'scale(0.92)';
+                        setTimeout(() => { item.style.display = 'none'; }, 280);
+                    }
+                });
+            });
+        });
+
+        /* ============================================
+           CONTACT FORM — submit animatsiyasi
+        ============================================ */
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function () {
+                const btn  = document.getElementById('submitBtn');
+                const span = btn.querySelector('span');
+                span.innerHTML = '<span class="form-loader"></span> Yuborilmoqda...';
+                btn.disabled   = true;
+            });
+        }
+
+        /* ============================================
+           AUTO-HIDE MESSAGES (5 soniya)
+        ============================================ */
+        document.querySelectorAll('.alert').forEach(msg => {
+            setTimeout(() => {
+                msg.style.transition = 'opacity 0.4s, transform 0.4s';
+                msg.style.opacity    = '0';
+                msg.style.transform  = 'translateX(110%)';
+                setTimeout(() => msg.remove(), 400);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
